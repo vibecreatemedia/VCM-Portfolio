@@ -98,7 +98,7 @@ export const SITE_CONFIG = {
   address:
     "SK Towers, Second Floor, Opposite Kayamkhane Petrol Pump, Ambajogai Road, Latur – 413512, Maharashtra, India.",
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=SK+Towers,+Ambajogai+Road,+Latur+413512,+Maharashtra,+India",
+    "https://www.google.com/maps/search/?api=1&query=SK+Towers,+Second+Floor,+Opposite+Kayamkhane+Petrol+Pump,+Ambajogai+Road,+Latur+413512",
   location: "Latur, Maharashtra, India",
   social: [
     {
