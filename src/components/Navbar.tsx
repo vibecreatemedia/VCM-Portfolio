@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
@@ -10,10 +9,8 @@ import { MagneticButton } from "./MagneticButton";
 import { NAV_LINKS, SITE_CONFIG } from "@/data/site";
 
 export function Navbar() {
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
     const onScroll = () => {
@@ -23,46 +20,6 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    if (pathname !== "/") {
-      if (pathname.startsWith("/projects")) setActiveSection("work");
-      else if (pathname.startsWith("/contact")) setActiveSection("contact");
-      else setActiveSection("");
-      return;
-    }
-
-    const sectionIds = ["hero", "work", "services", "about", "contact"];
-    const observers: IntersectionObserver[] = [];
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(id);
-            }
-          });
-        },
-        { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-
-    const handleTop = () => {
-      if (window.scrollY < 240) setActiveSection("hero");
-    };
-    handleTop();
-    window.addEventListener("scroll", handleTop, { passive: true });
-
-    return () => {
-      observers.forEach((obs) => obs.disconnect());
-      window.removeEventListener("scroll", handleTop);
-    };
-  }, [pathname]);
 
   useEffect(() => {
     if (mobileOpen) {
@@ -86,36 +43,6 @@ export function Navbar() {
       >
         <div className="mx-auto flex max-w-[1380px] items-center justify-between px-6 md:px-10 lg:px-12">
           <BrandLogo />
-
-          {/* Desktop navigation */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-9 lg:flex"
-          >
-            {NAV_LINKS.map((item) => {
-              const isActive = activeSection === item.sectionId;
-              return (
-                <Link
-                  key={item.sectionId}
-                  href={item.href}
-                  className={`group relative py-1.5 text-[10.5px] font-medium tracking-[0.22em] uppercase transition-colors duration-300 ${
-                    isActive
-                      ? "text-ivory"
-                      : "text-silver hover:text-ivory"
-                  }`}
-                >
-                  {item.label}
-                  <span
-                    className={`absolute inset-x-0 -bottom-0.5 h-[1px] origin-left bg-gold transition-transform duration-300 ${
-                      isActive
-                        ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-100"
-                    }`}
-                  />
-                </Link>
-              );
-            })}
-          </nav>
 
           {/* Desktop CTA */}
           <div className="hidden items-center lg:flex">
@@ -173,11 +100,7 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-baseline justify-between border-b border-white/[0.07] py-4 transition-colors ${
-                      activeSection === item.sectionId
-                        ? "text-gold"
-                        : "text-ivory hover:text-gold"
-                    }`}
+                    className="flex items-baseline justify-between border-b border-white/[0.07] py-4 text-ivory transition-colors hover:text-gold"
                   >
                     <span className="text-2xl font-light tracking-[-0.02em]">
                       {item.label}
@@ -206,7 +129,7 @@ export function Navbar() {
               </Link>
               <div className="flex items-center justify-between text-[11px] text-ash">
                 <span>{SITE_CONFIG.email}</span>
-                <span className="tracking-[0.16em] uppercase text-gold/80">
+                <span className="tracking-[0.16em] text-gold/80 uppercase">
                   VibeCreate Media
                 </span>
               </div>
