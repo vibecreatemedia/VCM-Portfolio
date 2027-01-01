@@ -168,6 +168,121 @@ body {
   animation: tagline-sweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+/* Hero orbital energy sphere animations (35s-60s calm luxury cycles) */
+@keyframes orbit-cw-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-outer {
+  animation: orbit-cw-slow 58s linear infinite;
+}
+
+.animate-orbit-mid {
+  animation: orbit-ccw-slow 44s linear infinite;
+}
+
+.animate-orbit-inner {
+  animation: orbit-cw-slow 36s linear infinite;
+}
+
+@keyframes trail-flow-a {
+  0% {
+    stroke-dashoffset: 1800;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes trail-flow-b {
+  0% {
+    stroke-dashoffset: -1400;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-trail-a {
+  animation: trail-flow-a 20s linear infinite;
+}
+
+.animate-trail-b {
+  animation: trail-flow-b 26s linear infinite;
+}
+
+@keyframes trail-pulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.animate-trail-pulse {
+  animation: trail-pulse 9s ease-in-out infinite;
+}
+
+@keyframes particle-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0) scale(1.18);
+    opacity: 0.78;
+  }
+}
+
+@keyframes particle-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(-8px, -10px, 0) scale(1.12);
+    opacity: 0.64;
+  }
+}
+
+@keyframes particle-float-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(5px, 11px, 0) scale(0.88);
+    opacity: 0.18;
+  }
+}
+
+.animate-particle-a {
+  animation: particle-float-a 12s ease-in-out infinite;
+}
+
+.animate-particle-b {
+  animation: particle-float-b 16s ease-in-out infinite;
+}
+
+.animate-particle-c {
+  animation: particle-float-c 19s ease-in-out infinite;
+}
+
 /* Precision hairline utility */
 .border-gold-hairline {
   border-color: rgba(198, 163, 106, 0.2);
@@ -186,7 +301,16 @@ body {
   .animate-wave-a,
   .animate-wave-b,
   .animate-capsule-spark,
-  .animate-tagline-sweep {
+  .animate-tagline-sweep,
+  .animate-orbit-outer,
+  .animate-orbit-mid,
+  .animate-orbit-inner,
+  .animate-trail-a,
+  .animate-trail-b,
+  .animate-trail-pulse,
+  .animate-particle-a,
+  .animate-particle-b,
+  .animate-particle-c {
     animation: none !important;
   }
   html {
