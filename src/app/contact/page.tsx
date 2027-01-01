@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Mail } from "lucide-react";
+import { ArrowLeft, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { SocialLinks } from "@/components/SocialLinks";
 import { SITE_CONFIG } from "@/data/site";
@@ -57,7 +57,7 @@ export default function ContactPage() {
               automation, our team starts with clarity.
             </p>
 
-            <div className="mt-10 space-y-6 border-t border-white/[0.08] pt-8">
+            <div className="mt-10 space-y-6 border-t border-[rgba(198,163,106,0.20)] pt-8">
               <div className="flex items-start gap-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-gold/[0.05] text-gold">
                   <Mail className="h-4 w-4" />
@@ -72,6 +72,37 @@ export default function ContactPage() {
                   >
                     {SITE_CONFIG.email}
                   </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-gold/[0.05] text-gold">
+                  <Phone className="h-4 w-4" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-medium tracking-[0.24em] text-ash uppercase">
+                    Contact Number
+                  </p>
+                  <a
+                    href={SITE_CONFIG.phoneHref}
+                    className="mt-1 block text-sm text-ivory transition-colors hover:text-gold"
+                  >
+                    {SITE_CONFIG.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-gold/[0.05] text-gold">
+                  <MapPin className="h-4 w-4" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-medium tracking-[0.24em] text-ash uppercase">
+                    Office Address
+                  </p>
+                  <p className="mt-1 max-w-sm text-sm leading-[1.68] text-silver">
+                    {SITE_CONFIG.address}
+                  </p>
                 </div>
               </div>
 

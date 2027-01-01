@@ -87,15 +87,17 @@ export type SocialItem = {
 };
 
 export const SITE_CONFIG = {
-  name: "VibeCreate Media",
+  name: "Vibe Create Media",
   wordmarkTop: "VIBECREATE",
   wordmarkBottom: "MEDIA",
   tagline:
     "We combine creativity, technology and performance marketing to build stronger digital identities and sustainable growth.",
-  email: "hello@vibecreatemedia.com", // Replace with live agency email
-  phone: "", // Add phone number when ready
-  location: "", // Add city/country when ready
-  // Replace placeholder URLs with actual official VibeCreate Media profile links
+  email: "contact@vibecreatemedia.com",
+  phone: "+91 8010511164",
+  phoneHref: "tel:+918010511164",
+  address:
+    "SK Towers, Second Floor, Opposite Kayamkhane Petrol Pump, Ambajogai Road, Latur – 413512, Maharashtra, India.",
+  location: "Latur, Maharashtra, India",
   social: [
     {
       label: "Instagram",
@@ -104,7 +106,7 @@ export const SITE_CONFIG = {
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/company/vibecreatemedia/",
+      href: "https://www.linkedin.com/in/dr-aditya-fattepurkar-6ba927391",
       icon: "linkedin",
     },
     {

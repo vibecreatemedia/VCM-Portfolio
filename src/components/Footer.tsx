@@ -18,23 +18,26 @@ export function Footer() {
             <div className="mt-7">
               <SocialLinks />
             </div>
-            <div className="mt-8">
+            <div className="mt-8 space-y-2.5">
               <p className="text-[10px] font-medium tracking-[0.24em] text-ash uppercase">
                 Start a Conversation
               </p>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="mt-2 inline-flex items-center gap-1.5 text-sm text-ivory transition-colors hover:text-gold"
+                className="inline-flex items-center gap-1.5 text-sm text-ivory transition-colors hover:text-gold"
               >
                 <span>{SITE_CONFIG.email}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-gold/80" />
               </a>
-              {SITE_CONFIG.phone ? (
-                <p className="mt-1.5 text-sm text-silver">{SITE_CONFIG.phone}</p>
-              ) : null}
-              {SITE_CONFIG.location ? (
-                <p className="mt-1 text-xs text-ash">{SITE_CONFIG.location}</p>
-              ) : null}
+              <a
+                href={SITE_CONFIG.phoneHref}
+                className="block text-sm text-silver transition-colors hover:text-gold"
+              >
+                {SITE_CONFIG.phone}
+              </a>
+              <p className="max-w-xs pt-1 text-xs leading-[1.65] text-ash">
+                {SITE_CONFIG.address}
+              </p>
             </div>
           </div>
 
