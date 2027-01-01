@@ -83,7 +83,7 @@ export type ClientLogoSlot = {
 export type SocialItem = {
   label: string;
   href: string;
-  icon: "instagram" | "linkedin" | "youtube";
+  icon: "instagram" | "linkedin" | "facebook" | "youtube";
 };
 
 export const SITE_CONFIG = {
@@ -110,6 +110,11 @@ export const SITE_CONFIG = {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/dr-aditya-fattepurkar-6ba927391",
       icon: "linkedin",
+    },
+    {
+      label: "Facebook",
+      href: "https://www.facebook.com/search/top?q=Vibe%20Create%20Media", // Replace with exact Facebook Page URL when available
+      icon: "facebook",
     },
     {
       label: "YouTube",

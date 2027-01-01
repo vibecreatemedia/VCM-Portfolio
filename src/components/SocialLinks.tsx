@@ -1,6 +1,6 @@
 "use client";
 
-import { Instagram, Linkedin, Youtube } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 import { SITE_CONFIG, type SocialItem } from "@/data/site";
 
 function SocialIcon({ icon }: { icon: SocialItem["icon"] }) {
@@ -9,6 +9,8 @@ function SocialIcon({ icon }: { icon: SocialItem["icon"] }) {
       return <Instagram size={20} strokeWidth={1.65} aria-hidden="true" />;
     case "linkedin":
       return <Linkedin size={20} strokeWidth={1.65} aria-hidden="true" />;
+    case "facebook":
+      return <Facebook size={20} strokeWidth={1.65} aria-hidden="true" />;
     case "youtube":
       return <Youtube size={20} strokeWidth={1.65} aria-hidden="true" />;
   }
