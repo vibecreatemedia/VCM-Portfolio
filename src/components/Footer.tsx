@@ -36,7 +36,7 @@ export function Footer() {
                 {SITE_CONFIG.phone}
               </a>
               <a
-                href={SITE_CONFIG.mapsUrl}
+                href={SITE_CONFIG.mapsPinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open Vibe Create Media office location on Google Maps (opens in a new tab)"
