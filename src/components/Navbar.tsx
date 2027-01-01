@@ -87,10 +87,10 @@ export function Navbar() {
           <BrandLogo />
 
           {/* Right-aligned Navigation + CTA */}
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-4 lg:flex">
             <nav
               aria-label="Primary navigation"
-              className="flex items-center gap-8"
+              className="flex h-[42px] items-center gap-7 rounded-full border border-[rgba(198,163,106,0.38)] bg-void/30 px-6 backdrop-blur-sm transition-colors duration-300 hover:border-gold/65"
             >
               {NAV_LINKS.map((item) => {
                 const isActive = activeSection === item.sectionId;
@@ -98,7 +98,7 @@ export function Navbar() {
                   <Link
                     key={item.sectionId}
                     href={item.href}
-                    className={`group relative py-1.5 text-[12px] font-medium tracking-[0.06em] transition-colors duration-300 ${
+                    className={`group relative py-1 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors duration-300 ${
                       isActive
                         ? "text-ivory"
                         : "text-silver hover:text-ivory"
