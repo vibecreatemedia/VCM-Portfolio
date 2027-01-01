@@ -7,6 +7,7 @@ import { FadeIn } from "./Reveal";
 export function TrustedBySection() {
   return (
     <section
+      id="testimonials"
       aria-label="Trusted by ambitious businesses"
       className="relative border-t border-[rgba(198,163,106,0.20)] bg-void py-20 md:py-24"
     >
