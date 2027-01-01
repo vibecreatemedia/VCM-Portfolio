@@ -93,16 +93,28 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-gold/[0.05] text-gold">
-                  <MapPin className="h-4 w-4" />
-                </div>
+                <a
+                  href={SITE_CONFIG.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Vibe Create Media office location on Google Maps (opens in a new tab)"
+                  title="Open in Google Maps"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-gold/[0.05] text-gold transition-all duration-250 hover:scale-105 hover:border-gold hover:bg-gold hover:text-void"
+                >
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                </a>
                 <div>
                   <p className="text-[10px] font-medium tracking-[0.24em] text-ash uppercase">
                     Office Address
                   </p>
-                  <p className="mt-1 max-w-sm text-sm leading-[1.68] text-silver">
-                    {SITE_CONFIG.address}
-                  </p>
+                  <a
+                    href={SITE_CONFIG.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-start gap-1.5 max-w-sm text-sm leading-[1.68] text-silver transition-colors hover:text-gold"
+                  >
+                    <span>{SITE_CONFIG.address}</span>
+                  </a>
                 </div>
               </div>
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { SocialLinks } from "./SocialLinks";
 import { NAV_LINKS, SERVICES, SITE_CONFIG } from "@/data/site";
@@ -35,9 +35,21 @@ export function Footer() {
               >
                 {SITE_CONFIG.phone}
               </a>
-              <p className="max-w-xs pt-1 text-xs leading-[1.65] text-ash">
-                {SITE_CONFIG.address}
-              </p>
+              <a
+                href={SITE_CONFIG.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Vibe Create Media office location on Google Maps (opens in a new tab)"
+                className="group flex max-w-xs items-start gap-2 pt-1 text-xs leading-[1.65] text-ash transition-colors hover:text-gold"
+              >
+                <MapPin
+                  size={15}
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                  className="mt-0.5 shrink-0 text-gold/80 transition-transform duration-200 group-hover:scale-110 group-hover:text-gold"
+                />
+                <span>{SITE_CONFIG.address}</span>
+              </a>
             </div>
           </div>
 
