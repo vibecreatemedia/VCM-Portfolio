@@ -116,12 +116,11 @@ export const SITE_CONFIG = {
 };
 
 export const NAV_LINKS = [
-  { label: "Work", href: "/#work", sectionId: "work" },
-  { label: "Expertise", href: "/#expertise", sectionId: "expertise" },
-  { label: "Services", href: "/#services", sectionId: "services" },
-  { label: "About", href: "/#about", sectionId: "about" },
-  { label: "Process", href: "/#process", sectionId: "process" },
-  { label: "Insights", href: "/#insights", sectionId: "insights" },
+  { label: "Home", href: "/", sectionId: "hero" },
+  { label: "About Us", href: "/#about", sectionId: "about" },
+  { label: "Our Services", href: "/#services", sectionId: "services" },
+  { label: "Our Projects", href: "/projects", sectionId: "work" },
+  { label: "Contact Us", href: "/contact", sectionId: "contact" },
 ];
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = [

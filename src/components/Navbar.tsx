@@ -27,12 +27,12 @@ export function Navbar() {
   useEffect(() => {
     if (pathname !== "/") {
       if (pathname.startsWith("/projects")) setActiveSection("work");
-      else if (pathname.startsWith("/insights")) setActiveSection("insights");
+      else if (pathname.startsWith("/contact")) setActiveSection("contact");
       else setActiveSection("");
       return;
     }
 
-    const sectionIds = NAV_LINKS.map((l) => l.sectionId);
+    const sectionIds = ["hero", "work", "services", "about", "contact"];
     const observers: IntersectionObserver[] = [];
 
     sectionIds.forEach((id) => {
@@ -53,8 +53,9 @@ export function Navbar() {
     });
 
     const handleTop = () => {
-      if (window.scrollY < 240) setActiveSection("");
+      if (window.scrollY < 240) setActiveSection("hero");
     };
+    handleTop();
     window.addEventListener("scroll", handleTop, { passive: true });
 
     return () => {

@@ -54,22 +54,6 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/projects"
-                  className="text-sm text-silver transition-colors duration-200 hover:text-ivory"
-                >
-                  All Projects
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-sm text-silver transition-colors duration-200 hover:text-ivory"
-                >
-                  Contact
-                </Link>
-              </li>
             </ul>
           </div>
 
