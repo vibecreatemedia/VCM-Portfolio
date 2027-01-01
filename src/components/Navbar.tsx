@@ -87,10 +87,10 @@ export function Navbar() {
           <BrandLogo />
 
           {/* Right-aligned Navigation + CTA */}
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-4 lg:flex">
             <nav
               aria-label="Primary navigation"
-              className="flex items-center gap-3"
+              className="flex h-[42px] items-center gap-7 rounded-full border border-[rgba(198,163,106,0.38)] bg-void/30 px-6 backdrop-blur-sm transition-colors duration-300 hover:border-gold/65"
             >
               {NAV_LINKS.map((item) => {
                 const isActive = activeSection === item.sectionId;
@@ -98,13 +98,20 @@ export function Navbar() {
                   <Link
                     key={item.sectionId}
                     href={item.href}
-                    className={`inline-flex h-[42px] items-center rounded-full border px-5 text-[10px] font-medium tracking-[0.2em] uppercase backdrop-blur-sm transition-all duration-300 ${
+                    className={`group relative py-1 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors duration-300 ${
                       isActive
-                        ? "border-gold bg-gold/12 text-ivory"
-                        : "border-[rgba(198,163,106,0.38)] bg-void/30 text-silver hover:border-gold hover:bg-gold/10 hover:text-ivory"
+                        ? "text-ivory"
+                        : "text-silver hover:text-ivory"
                     }`}
                   >
                     {item.label}
+                    <span
+                      className={`absolute inset-x-0 -bottom-0.5 h-[1px] origin-left bg-gold transition-transform duration-300 ${
+                        isActive
+                          ? "scale-x-100"
+                          : "scale-x-0 group-hover:scale-x-100"
+                      }`}
+                    />
                   </Link>
                 );
               })}
